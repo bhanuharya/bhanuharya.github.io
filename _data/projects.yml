@@ -1,9 +1,20 @@
 # Projects on /projects/, in this order.
 #   name:  shown as the link
-#   repo:  owner/name on GitHub
+#   url:   where it lives (a website); the name links here when set
+#   repo:  owner/name on GitHub; the name links here when there is no url,
+#          and with both, a "code" link is added
 #   what:  one or two plain sentences
 #   tags:  a few words, shown under it
 #   posts: optional, post URLs on this site that write about it
+
+- name: Seandainya
+  url: https://seandainya.obscur4.online/
+  what: >-
+    A life simulator set in Indonesia, played in the browser in Indonesian or
+    English. Grow up from school and UTBK to a first job and a family, then go
+    back to a big decision and see where the other path leads. Over 1,600
+    events and 34 careers.
+  tags: [games, life simulator, expo]
 
 - name: sdt (secure-development-tools)
   repo: bhanuharya/secure-development-tools

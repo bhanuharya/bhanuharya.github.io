@@ -13,8 +13,15 @@ layout: default
       <ul class="proj-list">
         {% for p in site.data.projects %}
         <li class="proj">
-          <a class="pi-title" href="https://github.com/{{ p.repo }}">{{ p.name | escape }}</a>
-          <span class="proj-repo">github.com/{{ p.repo }}</span>
+          {%- if p.url -%}
+            {%- assign href = p.url -%}
+            {%- assign shown = p.url | remove_first: 'https://' | remove_first: 'http://' | split: '/' | first -%}
+          {%- else -%}
+            {%- assign href = 'https://github.com/' | append: p.repo -%}
+            {%- assign shown = 'github.com/' | append: p.repo -%}
+          {%- endif %}
+          <a class="pi-title" href="{{ href }}">{{ p.name | escape }}</a>
+          <span class="proj-repo">{{ shown }}{% if p.url and p.repo %} · <a href="https://github.com/{{ p.repo }}">code</a>{% endif %}</span>
           <p class="excerpt">{{ p.what | escape }}</p>
           <p class="pi-meta">
             {%- for t in p.tags %}<span class="proj-tag">{{ t | escape }}</span>{% endfor -%}
