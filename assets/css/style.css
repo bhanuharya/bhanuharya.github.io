@@ -859,6 +859,8 @@ mark.find-hit.cur { outline: 2px solid var(--new); }
 .proj { padding: 14px 0; border-bottom: 1px solid var(--light); }
 .proj-repo { display: block; margin-top: 2px; font: 12px var(--mono); color: var(--dim); overflow-wrap: anywhere; }
 .proj-tag { color: var(--dim); }
+.proj-recent h2 { margin: 28px 0 8px; font: bold 15px var(--read); }
+.proj-all { margin: 10px 0 0; font: 14px var(--read); }
 
 /* ===============================================================
    PACKET CAPTURE (real), FOLLOW STREAM, SYSTEM PROPERTIES

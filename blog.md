@@ -1,6 +1,6 @@
 ---
-title: Packets
+layout: home
+title: Posts
 permalink: /blog/
-redirect_to: /
-sitemap: false
+description: Notes on things Harya set up, tested and broke.
 ---

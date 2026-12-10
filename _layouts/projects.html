@@ -1,8 +1,8 @@
 ---
 layout: default
 ---
-{%- comment -%} /projects/: things Harya built, from _data/projects.yml, shown in the Browser. {%- endcomment -%}
-{%- assign btitle = page.title | append: ' - ' | append: site.title | append: ' - Browser' -%}
+{%- comment -%} The front page (/): things Harya built, from _data/projects.yml, then the newest posts. Shown in the Browser. {%- endcomment -%}
+{%- if page.title -%}{%- assign btitle = page.title | append: ' - ' | append: site.title | append: ' - Browser' -%}{%- else -%}{%- assign btitle = site.title | append: ' - Browser' -%}{%- endif -%}
 <section class="window win-app" data-app="browser" data-title="{{ btitle | escape }}" aria-label="Browser">
   {% include browser-top.html title=btitle url=page.url %}
   <div class="win-body page-view sunken" tabindex="-1">
@@ -30,6 +30,15 @@ layout: default
         </li>
         {% endfor %}
       </ul>
+      <section class="proj-recent" aria-labelledby="recent-h">
+        <h2 id="recent-h">Recent posts</h2>
+        <ul class="plain">
+          {% for post in site.posts limit: 3 %}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="dim">{{ post.date | date: '%b %-d, %Y' }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="proj-all"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+      </section>
     </div>
   </div>
   <div class="statusline">
