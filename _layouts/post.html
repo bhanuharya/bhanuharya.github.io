@@ -14,7 +14,7 @@ layout: default
           <p class="post-meta">
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
             <span>{{ pk_mins }} min read</span>
-            {% if page.tags.size > 0 %}<span class="tags" aria-label="Tags">{% for tag in page.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</span>{% endif %}
+            {% if page.tags.size > 0 %}<span class="tags" aria-label="Tags">{% for tag in page.tags %}<a class="tag" href="{{ '/blog/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</span>{% endif %}
           </p>
         </header>
         <div class="post-content">

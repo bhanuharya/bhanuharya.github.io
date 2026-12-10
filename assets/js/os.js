@@ -34,6 +34,18 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function svg(name, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
   function rel(u) { return u.pathname + u.search + u.hash; }
+  // addresses that moved: the posts list went from / to /blog/, and /projects/ became the front page
+  function moved(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return href; }
+    if (u.origin !== location.origin) return href;
+    if (u.pathname === '/projects/') return '/' + u.hash;
+    if (u.pathname === '/' && (u.searchParams.get('tag') || (u.hash.length > 1 && u.hash !== '#main'))) {
+      var tag = u.searchParams.get('tag') || decodeURIComponent(u.hash.slice(1));
+      return '/blog/?tag=' + encodeURIComponent(tag);
+    }
+    return href;
+  }
   function rectOf(el) { return el && el.getBoundingClientRect ? el.getBoundingClientRect() : null; }
 
   var handlers = {};
@@ -400,6 +412,7 @@
   }
   function open(href, opts) {
     opts = opts || {};
+    href = moved(href);
     var u;
     try { u = new URL(href, location.href); } catch (e) { return; }
     if (u.origin !== location.origin) { window.open(u.href, '_blank', 'noopener'); return; }
@@ -602,6 +615,7 @@
 
     function loadInto(t, href, opts) {
       opts = opts || {};
+      href = moved(href);
       var u;
       try { u = new URL(href, location.href); } catch (x) { return; }
       var targetRel = rel(u);
@@ -711,7 +725,7 @@
         var raw = input.value.trim();
         if (!raw) return;
         var low = raw.toLowerCase();
-        var shortcuts = { home: '/web/', web: '/web/', harya: '/', posts: '/', blog: '/', projects: '/projects/', about: '/about/' };
+        var shortcuts = { home: '/web/', web: '/web/', harya: '/', posts: '/blog/', blog: '/blog/', projects: '/', about: '/about/' };
         if (shortcuts[low]) { open(shortcuts[low]); return; }
         // allow "google.com 1999" shorthand for Wayback time travel
         var explicitYear = 0;
@@ -1507,6 +1521,9 @@
   // deferred scripts (os-apps.js, os-player.js) run before this fires, so their hooks see the first window
   document.addEventListener('DOMContentLoaded', function () {
     $$('.win-app', layer).forEach(function (el) { focus(register(el, rel(location)), true); });
+    // an old address (/?tag=..., /projects/): show where it lives now
+    var now = moved(location.href);
+    if (now !== location.href) { history.replaceState(null, '', now); open(now, { push: false }); }
     window.addEventListener('popstate', function () { open(location.href, { push: false, fromStack: true, syncStack: true }); });
     emit('ready');
   });

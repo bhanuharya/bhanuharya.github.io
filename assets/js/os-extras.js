@@ -893,8 +893,8 @@
     if (!dl || dl.children.length) return;
     var opts = [
       ['/web/', 'The Web (Home)'],
-      ['/', 'Harya — Posts'],
-      ['/projects/', 'Harya — Projects'],
+      ['/', 'Harya — Projects'],
+      ['/blog/', 'Harya — Posts'],
       ['/about/', 'About Harya']
     ];
     posts.forEach(function (p) { opts.push([p.u, p.t]); });
@@ -961,8 +961,8 @@
         { label: saved ? '★ Remove this page from Favorites' : '☆ Add this page to Favorites', bold: !saved, act: function () { toggleFav(w); } },
         { sep: true },
         { label: 'Home (The Web)', act: function () { OS.open('/web/'); } },
-        { label: 'Harya', act: function () { OS.open('/'); } },
-        { label: 'Projects', act: function () { OS.open('/projects/'); } },
+        { label: 'Harya (Projects)', act: function () { OS.open('/'); } },
+        { label: 'Posts', act: function () { OS.open('/blog/'); } },
         { label: 'About', act: function () { OS.open('/about/'); } }
       ];
       if (custom.length) {

@@ -397,8 +397,8 @@
     'github     https://github.com/bhanuharya',
     'linkedin   https://www.linkedin.com/in/wishnumurti',
     'rss        https://bhanuharya.github.io/feed.xml',
-    'posts      https://bhanuharya.github.io/',
-    'projects   https://bhanuharya.github.io/projects/',
+    'projects   https://bhanuharya.github.io/',
+    'posts      https://bhanuharya.github.io/blog/',
     'about      https://bhanuharya.github.io/about/'
   ].join('\n');
 
@@ -582,7 +582,7 @@
       var want = args[0].replace(/^#/, '');
       if (!counts[want]) { addLine('tags: unknown tag "' + want + '"', 'err'); return; }
       addLine('opening posts tagged #' + want + ' in the browser...', 'dim');
-      setTimeout(function () { go('/?tag=' + encodeURIComponent(want)); }, 350);
+      setTimeout(function () { go('/blog/?tag=' + encodeURIComponent(want)); }, 350);
       return;
     }
     if (!names.length) { addLine('no tags yet.', 'dim'); return; }
@@ -595,8 +595,8 @@
     var items = [
       ['github.com/bhanuharya', 'https://github.com/bhanuharya'],
       ['linkedin.com/in/wishnumurti', 'https://www.linkedin.com/in/wishnumurti'],
-      ['posts', '/'],
-      ['/projects/', '/projects/'],
+      ['projects', '/'],
+      ['posts', '/blog/'],
       ['/about/', '/about/'],
       ['rss', '/feed.xml']
     ];

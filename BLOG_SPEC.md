@@ -12,7 +12,8 @@ This document describes the current Jekyll site after the rebuild and refinement
 The site is a desktop OS, obscuraOS. The website (home, posts, About) is a normal web page rendered inside the OS's Browser window; the OS itself is neutral and shows the visitor's own device. Each URL renders the desktop with the Browser open on that page, so pages work without JavaScript; with it, links open in place and the URL follows the focused window.
 
 - `default` — the desktop (Computer, Browser, Packet Capture, Terminal, Media Player, readme.txt, notavirus.exe, Recycle Bin), Start menu (Browser, Packet Capture, Terminal, Media Player, Programs, Settings, Find, Help, Run, Log Off, Shut Down), taskbar and tray. CSP, canonical URL, Open Graph, BlogPosting JSON-LD, RSS link, skip link.
-- `home` — the website's home: header, intro, topic filter (Security, AI, Games from `_data/protocols.yml`), posts by year with date, excerpt, reading time and tags (`/?tag=` filters with clearable tag pill).
+- `projects` — the website's front page (`/`): header, intro, projects from `_data/projects.yml`, then the three newest posts.
+- `home` — the post list at `/blog/`: header, intro, topic filter (Security, AI, Games from `_data/protocols.yml`), posts by year with date, excerpt, reading time and tags (`/blog/?tag=` filters with clearable tag pill).
 - `post` — the article with date, reading time, tags, heading anchors, Picture Viewer image lightbox, reading time remaining, older/newer links. Browser toolbar: Back, Forward, Reload, Home, Favorites, Find (`Ctrl+F`), Contents, Source, text size, loading throbber, address autocomplete + bookmark star, and tab strip (`+`, `Alt+T`).
 - `profile` — `/about/`: name, intro, background, links (GitHub, LinkedIn, RSS, security.txt), recent posts (opened inside Browser).
 - `notepad` — `/readme/`, the OS help file; `terminal` — `/terminal/` (interactive shell + `snake`, `pong`, `hack`), also inside the Terminal window; `web.html` — `/web/`, The Web portal & Internet Archive Wayback Machine viewer; `404.html` — the Browser's error page with a suggestion.
@@ -38,7 +39,7 @@ Version 2 adds BIOS Setup (settings), Security Center (live request list, the en
 
 ## Design & Retro Aesthetics
 
-- The website: Georgia headings, Verdana text, a centred column, topic chips (Security, AI, Games from `_data/protocols.yml`), `/?tag=` filters with clearable pill; old `/blog/#tag` links still filter. Night mode (only when picked from the tray or Setup; Day is the default) applies to the website too.
+- The website: Georgia headings, Verdana text, a centred column, topic chips (Security, AI, Games from `_data/protocols.yml`), `/blog/?tag=` filters with clearable pill; old `/?tag=` and `/blog/#tag` links still filter. Night mode (only when picked from the tray or Setup; Day is the default) applies to the website too.
 - Packet Capture display filter: fields `n`, `time`, `host`, `path`, `url`, `proto`, `type`, `status`, `len`, `size`, `dur`, `cached`, `third`; operators `==`, `!=`, `contains`, `matches`, `>`, `<`, `>=`, `<=`; `&&`/`and`, `||`/`or`, `!`/`not`; a bare word matches the URL. Valid filters turn the bar green, invalid red with the reason.
 - Keyboard: arrows move through packets and events, Enter follows a stream; Start menu and right-click menus take arrow keys and Escape; `/` opens Find; `Ctrl+F` opens Browser in-page Find; `Alt+T` opens a new Browser tab.
 - No web fonts: Tahoma (UI), Verdana (reading), Lucida Console (packets), with DejaVu fallbacks.

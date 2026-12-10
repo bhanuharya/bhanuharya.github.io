@@ -21,7 +21,7 @@ Every page is still a real page: without JavaScript each URL renders as the desk
 
 3. Write the body in Markdown below the front matter, then commit and push to `main`. GitHub Actions builds and deploys automatically.
 
-The homepage lists every post in the Browser, grouped by year with topic chips and tag filters. Its topic comes from its tags via `_data/protocols.yml`; set `proto:` (and `family:`) in front matter to override. `/terminal/` is a separate interactive shell with built-in games (`snake`, `pong`, `hack`). Drafts live in `_drafts/` and are not published.
+The front page (`/`) shows the projects from `_data/projects.yml`, then the three newest posts. `/blog/` lists every post in the Browser, grouped by year with topic chips and tag filters (`/blog/?tag=`). Its topic comes from its tags via `_data/protocols.yml`; set `proto:` (and `family:`) in front matter to override. `/terminal/` is a separate interactive shell with built-in games (`snake`, `pong`, `hack`). Drafts live in `_drafts/` and are not published.
 
 ## Add songs to the Media Player
 
@@ -51,13 +51,13 @@ Nothing loads from YouTube until a visitor presses Play on a YouTube track and a
 
 - `_posts/` — published posts; `_drafts/` — unpublished template
 - `_layouts/default.html` — the OS: desktop icons, taskbar, Start menu, security policy, the JSON the scripts read
-- `_layouts/home.html`, `post.html`, `profile.html`, `page.html` — the website, each inside a Browser window; `_includes/site-header.html` is its header (name, Posts, About, RSS)
+- `_layouts/projects.html` (front page), `home.html` (`/blog/`), `post.html`, `profile.html`, `page.html` — the website, each inside a Browser window; `_includes/site-header.html` is its header (name, Projects, Posts, About, RSS)
 - `web.html` + `_data/oldweb.yml` — The Web portal and Internet Archive Wayback Machine viewer (`/web/`)
 - `about.md` — your profile (`person`, the intro text, `experience` as role / org / years / focus, `education`); links are in `_layouts/profile.html`
-- `_data/projects.yml` — the Projects page (`/projects/`): name, a website (`url`) and/or GitHub repo, a line or two, tags, and posts about it
+- `_data/projects.yml` — the projects on the front page: name, a website (`url`) and/or GitHub repo, a line or two, tags, and posts about it
 - `_layouts/notepad.html` + `readme.md` — the OS help file; `_layouts/terminal.html` — the terminal
 - `_includes/` — `icons.svg`, `titlebar.html`, `browser-top.html`, `packet-vars.html` (topic and reading time of a post)
-- `_data/protocols.yml` — which tags put a post under Security, AI or Games on the home page
+- `_data/protocols.yml` — which tags put a post under Security, AI or Games on `/blog/`
 - `_data/youtube.yml` — YouTube tracks for Media Player; `assets/music/` and `assets/video/` — your own audio and video files for it
 - `search.json` — full text of the posts, for Find
 - `assets/js/boot.js` (first, in `<head>`), `os.js` (window manager + tabbed Browser), `os-apps.js` (boot, log on, Run, calendar, screen saver, Notepad, Firewall), `os-extras.js` (Setup, System Properties, Security Center, Find, Event Viewer + Discoveries, Browser bookmarks/in-page Find/Wayback/Contents), `os-capture.js` (Packet Capture), `os-player.js` (Media Player), `os-virus.js` (`notavirus.exe` joke), `pages.js` (the website's own behaviour), `terminal.js` + `terminal-games.js` (the Terminal shell and games)

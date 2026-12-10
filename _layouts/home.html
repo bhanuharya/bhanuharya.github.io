@@ -1,15 +1,15 @@
 ---
 layout: default
 ---
-{%- comment -%} The website's home page, shown in the Browser: every post, newest first. {%- endcomment -%}
-{%- assign btitle = site.title | append: ' - Browser' -%}
+{%- comment -%} /blog/: every post, newest first, shown in the Browser. {%- endcomment -%}
+{%- assign btitle = page.title | append: ' - ' | append: site.title | append: ' - Browser' -%}
 <section class="window win-app" data-app="browser" data-title="{{ btitle | escape }}" aria-label="Browser">
-  {% include browser-top.html title=btitle url='/' %}
+  {% include browser-top.html title=btitle url=page.url %}
   <div class="win-body page-view sunken" tabindex="-1">
     <div class="page-doc site home">
-      {% include site-header.html here='home' %}
+      {% include site-header.html here='posts' %}
       <h1 class="visually-hidden">Posts</h1>
-      <p class="site-intro">{{ site.description | strip | escape }}</p>
+      <p class="site-intro">{{ page.description | default: site.description | strip | escape }}</p>
       <div class="topic-bar" hidden role="group" aria-label="Show posts about"></div>
       {%- assign years = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" -%}
       {% for y in years %}
@@ -23,14 +23,14 @@ layout: default
             <div class="pi-body">
               <a class="pi-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
               <p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 34 }}</p>
-              <p class="pi-meta"><span>{{ pk_mins }} min read</span>{% for tag in post.tags %} <a class="tag" href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</p>
+              <p class="pi-meta"><span>{{ pk_mins }} min read</span>{% for tag in post.tags %} <a class="tag" href="{{ '/blog/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% endfor %}</p>
             </div>
           </li>
           {% endfor %}
         </ol>
       </section>
       {% endfor %}
-      <p class="no-posts" hidden>No posts with that tag. <a href="{{ '/' | relative_url }}">Show all</a></p>
+      <p class="no-posts" hidden>No posts with that tag. <a href="{{ '/blog/' | relative_url }}">Show all</a></p>
     </div>
   </div>
   <div class="statusline">

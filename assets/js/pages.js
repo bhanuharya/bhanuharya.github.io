@@ -147,7 +147,7 @@
       clr.textContent = 'Clear filter ×';
       clr.addEventListener('click', function () {
         show(scope, { topic: '' });
-        if (location.pathname === '/' && (location.search || location.hash)) history.replaceState(null, '', '/');
+        if (location.pathname === '/blog/' && (location.search || location.hash)) history.replaceState(null, '', '/blog/');
       });
       pill.appendChild(lbl);
       pill.appendChild(clr);
